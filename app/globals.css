@@ -276,3 +276,14 @@ html {
     display: none;
   }
 }
+/* Prevent Netlify badge overlapping WhatsApp */
+.floating-whatsapp {
+  bottom: 85px;
+}
+
+@media (max-width: 768px) {
+  .floating-whatsapp {
+    bottom: 85px;
+    right: 12px;
+  }
+}
