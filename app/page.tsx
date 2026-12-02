@@ -224,7 +224,52 @@ const order = async (e?: React.FormEvent) => {
   return <main>
     <header className="topbar"><a className="brand" href="#home"><span className="brand-mark">Q</span><span>QIUIKS <small>HERBALS</small></span></a><nav><a href="#home">{t.nav}</a><a href="#story">{t.story}</a><a href="#products">{t.products}</a><a href="#contact">{t.contact}</a></nav><div className="header-actions"><button className="lang" onClick={() => setLang(lang === "ta" ? "en" : "ta")}>{lang === "ta" ? "EN" : "தமிழ்"}</button><a className="bag-link" href="#bag">{t.bag} ({cart.reduce((n, x) => n + x.quantity, 0)})</a></div></header>
     <section className="hero" id="home"><div className="hero-content"><p className="eyebrow">QIUIKS HERBALS · SIVAGANGAI</p><h1>{t.hero}</h1><p>{t.intro}</p><a className="gold-button" href="#products">{t.shop}</a></div><div className="hero-art"><div className="sun-disc"/><div className="leaf leaf-one"/><div className="leaf leaf-two"/><div className="hero-seal">NATURE<br/> & CARE</div></div></section>
-    <section className="story section" id="story"><p className="eyebrow">OUR PHILOSOPHY</p><h2>{t.tagline}</h2><p>{t.about}</p></section>
+
+
+<section className="story section" id="story">
+  <p className="eyebrow">
+    {lang === "ta" ? "எங்கள் பயணம்" : "OUR JOURNEY"}
+  </p>
+
+  <h2>
+    {lang === "ta"
+      ? "ஒரு குடும்பத்தின் அனுபவம்... இன்று ஒரு மூலிகை பிராண்ட்!"
+      : "A Family's Experience. A Herbal Brand's Beginning."}
+  </h2>
+
+  <div
+    style={{
+      maxWidth: "760px",
+      margin: "24px auto",
+      textAlign: "center",
+      lineHeight: 1.9,
+    }}
+  >
+    <p>
+      {lang === "ta"
+        ? "சிவகங்கையில் ஒரு குடும்பத்தின் இயற்கை முடி பராமரிப்புத் தேடலில் தொடங்கிய எங்கள் பயணம், இன்று QIUIKS HERBALS என்ற மூலிகை தனிப்பட்ட பராமரிப்பு பிராண்டாக வளர்ந்துள்ளது. மூலிகைகளைத் தேடிச் சேகரித்த அனுபவம், பாரம்பரிய தயாரிப்பு முறைகள், வாடிக்கையாளர்களின் நம்பிக்கை ஆகியவை எங்கள் பயணத்தின் அடித்தளம்."
+        : "What began as a family's search for traditional herbal hair care in Sivagangai has grown into QIUIKS HERBALS. Our journey is shaped by sourcing herbs, exploring traditional preparation methods, and caring for our customers."}
+    </p>
+
+    <a
+      href="/our-story"
+      style={{
+        display: "inline-block",
+        marginTop: "24px",
+        padding: "13px 28px",
+        background: "#173c2d",
+        color: "#f7f4ec",
+        borderRadius: "8px",
+        textDecoration: "none",
+        fontWeight: 700,
+      }}
+    >
+      {lang === "ta"
+        ? "எங்கள் முழுக் கதையைப் படிக்க →"
+        : "Read Our Story →"}
+    </a>
+  </div>
+</section>
        <section className="section products-section" id="products"><div className="section-heading"><div><p className="eyebrow">SHOP QIUIKS</p><h2>{t.products}</h2></div><input id="product-search" name="product-search" aria-label="Search products" value={search} onChange={e => setSearch(e.target.value)} placeholder={t.search}/></div><div className="filters"><button className={category === "all" ? "selected" : ""} onClick={() => setCategory("all")}>{t.all}</button>{categories.map(c => <button key={c.id} className={category === c.id ? "selected" : ""} onClick={() => setCategory(c.id)}>{c.name}</button>)}</div>
 
       {!isSupabaseConfigured ? <p className="notice">{t.setup}</p> : loading ? <p className="notice">Loading...</p> : shown.length ? <div className="product-grid">{shown.map(p => <article className="product-card" key={p.id}><div className="product-image">{p.image_url ? <img src={p.image_url} alt={p.name}/> : <div className="image-placeholder"><span>QIUIKS</span><small>HERBALS</small></div>}</div><div className="product-info"><h3>{p.name}</h3>{p.size && <p className="size">{p.size}</p>}<p className="description">{p.description}</p><div className="product-bottom"><strong>₹{Number(p.price).toFixed(0)}</strong><button onClick={() => add(p)}>{t.add} +</button><a className="gold-button" href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello QIUIKS HERBALS, I would like to know more about ${p.name} ${p.size ?? ""}.`)}`} target="_blank" rel="noopener noreferrer">{lang === "ta" ? "WhatsApp விசாரணை" : "WhatsApp Enquiry"}</a></div></div></article>)}</div> : <p className="notice">{t.unavailable}</p>}
