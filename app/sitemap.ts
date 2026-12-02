@@ -1,3 +1,4 @@
+
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -6,6 +7,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: "https://qiuiksherbals.netlify.app/",
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: "https://qiuiksherbals.netlify.app/our-story",
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
   ];
 }
