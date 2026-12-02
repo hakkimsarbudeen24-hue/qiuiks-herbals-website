@@ -5,10 +5,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://qiuiksherbals.netlify.app"),
 
-  title: "QIUIKS HERBALS | Herbal Hair Oil, Soaps & Personal Care",
+  title:
+    "QIUIKS HERBALS | Herbal Hair Oil & Herbal Products in Tamil Nadu",
 
   description:
-    "Discover QIUIKS HERBALS, a herbal personal care brand in Sivagangai, Tamil Nadu. Shop herbal hair oil, rosemary hair spray, herbal soaps, shikakai powder and traditional herbal care products. Order through WhatsApp.",
+    "Shop QIUIKS HERBALS herbal hair oil, herbal soaps, shikakai powder, rosemary hair spray and traditional personal care products. Based in Sivagangai, Tamil Nadu. Order online via WhatsApp with courier delivery.",
 
   applicationName: "QIUIKS HERBALS",
 
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "QIUIKS HERBALS | Herbal Care, Rooted in Nature",
+    title: "QIUIKS HERBALS | Herbal Hair Oil & Natural Personal Care",
     description:
-      "Explore herbal hair care, skin care and traditional personal care products from QIUIKS HERBALS, Sivagangai, Tamil Nadu.",
+      "Discover herbal hair oil, herbal soaps, shikakai powder and traditional personal care products from QIUIKS HERBALS in Sivagangai, Tamil Nadu.",
     url: "https://qiuiksherbals.netlify.app/",
     siteName: "QIUIKS HERBALS",
     locale: "en_IN",
@@ -33,9 +34,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary",
-    title: "QIUIKS HERBALS",
+    title: "QIUIKS HERBALS | Herbal Products in Tamil Nadu",
     description:
-      "Herbal hair care and personal care products from Sivagangai, Tamil Nadu.",
+      "Explore herbal hair care and personal care products from QIUIKS HERBALS, Sivagangai, Tamil Nadu.",
   },
 };
 
