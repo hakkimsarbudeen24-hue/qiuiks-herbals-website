@@ -272,7 +272,68 @@ const order = async (e?: React.FormEvent) => {
 </section>
        <section className="section products-section" id="products"><div className="section-heading"><div><p className="eyebrow">SHOP QIUIKS</p><h2>{t.products}</h2></div><input id="product-search" name="product-search" aria-label="Search products" value={search} onChange={e => setSearch(e.target.value)} placeholder={t.search}/></div><div className="filters"><button className={category === "all" ? "selected" : ""} onClick={() => setCategory("all")}>{t.all}</button>{categories.map(c => <button key={c.id} className={category === c.id ? "selected" : ""} onClick={() => setCategory(c.id)}>{c.name}</button>)}</div>
 
-      {!isSupabaseConfigured ? <p className="notice">{t.setup}</p> : loading ? <p className="notice">Loading...</p> : shown.length ? <div className="product-grid">{shown.map(p => <article className="product-card" key={p.id}><div className="product-image">{p.image_url ? <img src={p.image_url} alt={p.name}/> : <div className="image-placeholder"><span>QIUIKS</span><small>HERBALS</small></div>}</div><div className="product-info"><h3>{p.name}</h3>{p.size && <p className="size">{p.size}</p>}<p className="description">{p.description}</p><div className="product-bottom"><strong>₹{Number(p.price).toFixed(0)}</strong><button onClick={() => add(p)}>{t.add} +</button><a className="gold-button" href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello QIUIKS HERBALS, I would like to know more about ${p.name} ${p.size ?? ""}.`)}`} target="_blank" rel="noopener noreferrer">{lang === "ta" ? "WhatsApp விசாரணை" : "WhatsApp Enquiry"}</a></div></div></article>)}</div> : <p className="notice">{t.unavailable}</p>}
+
+{!isSupabaseConfigured ? (
+  <p className="notice">{t.setup}</p>
+) : loading ? (
+  <p className="notice">Loading...</p>
+) : shown.length ? (
+  <div className="product-grid">
+    {shown.map((p) => (
+      <article className="product-card" key={p.id}>
+        <a
+          className="product-image"
+          href={`/products/${encodeURIComponent(p.slug)}`}
+          aria-label={`View details of ${p.name}`}
+        >
+          {p.image_url ? (
+            <img src={p.image_url} alt={p.name} />
+          ) : (
+            <div className="image-placeholder">
+              <span>QIUIKS</span>
+              <small>HERBALS</small>
+            </div>
+          )}
+        </a>
+
+        <div className="product-info">
+          <h3>
+            <a href={`/products/${encodeURIComponent(p.slug)}`}>
+              {p.name}
+            </a>
+          </h3>
+
+          {p.size && <p className="size">{p.size}</p>}
+
+          <p className="description">{p.description}</p>
+
+          <div className="product-bottom">
+            <strong>₹{Number(p.price).toFixed(0)}</strong>
+
+            <button onClick={() => add(p)}>
+              {t.add} +
+            </button>
+
+            <a
+              className="gold-button"
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+                `Hello QIUIKS HERBALS, I would like to know more about ${p.name} ${p.size ?? ""}.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {lang === "ta"
+                ? "WhatsApp விசாரணை"
+                : "WhatsApp Enquiry"}
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+) : (
+  <p className="notice">{t.unavailable}</p>
+)}
     </section>
     <section className="section cart-section" id="bag"><div><p className="eyebrow">YOUR SELECTION</p><h2>{t.bag}</h2></div>{cart.length === 0 ? <p>{t.empty}</p> : <div className="cart-box">{cart.map(line => <div className="cart-line" key={line.product.id}><div><b>{line.product.name}</b><small>₹{line.product.price} each</small></div><div className="qty"><button onClick={() => changeQty(line.product.id, -1)} aria-label="Decrease quantity">−</button><span>{line.quantity}</span><button onClick={() => changeQty(line.product.id, 1)} aria-label="Increase quantity">+</button></div><b>₹{Number(line.product.price) * line.quantity}</b></div>)}<div className="totals"><p>{t.subtotal}<b>₹{subtotal}</b></p><p>{t.courier}<b>{shipping === 0 ? "Free" : `₹${shipping}`}</b></p><p className="grand-total">{t.total}<b>₹{subtotal + shipping}</b></p></div><form onSubmit={order} style={{display:"grid",gap:12,marginTop:20}}>
   <h3>{lang === "ta" ? "வாடிக்கையாளர் விவரங்கள்" : "Customer Checkout"}</h3>
